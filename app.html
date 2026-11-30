@@ -187,8 +187,8 @@ body{padding-bottom:96px}
 #sheetBg{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.45)}
 #sheetBg[hidden]{display:none}
 form.add{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:640px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-#settings,#shareSheet,#recvSheet,#dayEd,#syncSheet,#syncRv{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:640px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
-#settings[hidden],#shareSheet[hidden],#recvSheet[hidden],#dayEd[hidden],#syncSheet[hidden],#syncRv[hidden]{display:none}
+#settings,#shareSheet,#recvSheet,#dayEd{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:640px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#settings[hidden],#shareSheet[hidden],#recvSheet[hidden],#dayEd[hidden]{display:none}
 #scan.qr .aim{left:50%;top:50%;width:min(76vw,62vh);height:min(76vw,62vh);transform:translate(-50%,-50%)}
 #scan.qr .scanbar .btn{display:none}
 #qrShow{position:fixed;inset:0;z-index:11;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 12px calc(16px + env(safe-area-inset-bottom));text-align:center}
@@ -196,8 +196,13 @@ form.add{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:640px;margin
 #qrShow canvas{image-rendering:pixelated;max-width:100%}
 #qrShow p{margin:0;max-width:34em;font-size:16px;line-height:1.35}
 #qrShow #qrPart{font-weight:700;min-height:1.3em}
-#qrShow button{background:#111;color:#fff;border-color:#111;min-width:160px}
-.sylist{list-style:none;margin:8px 0;padding:0}.sylist li{padding:10px 0;border-top:1px solid var(--line)}.sylist li:first-child{border-top:0}.sylist small{display:block;color:var(--mute);font-size:14px}
+#qrShow h2{margin:0;font-size:22px}
+#qrShow .qrbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#qrShow button{background:#fff;color:#111;border-color:#111;min-width:140px}#qrShow button.pri{background:#111;color:#fff;min-width:180px}
+#qrShow #qrRes{background:#e6f4ea;color:#14532d;border-radius:10px;padding:10px 14px;font-weight:600}
+#qrShow #qrRes button{min-width:0;min-height:0;padding:0;border:0;background:none;color:#14532d;text-decoration:underline;font-weight:700}
+#qrShow .small{font-size:14px;color:#555}
+
 #settings h3,.sheetbox h3{font:700 19px/1.1 "Barlow Condensed","Avenir Next Condensed",sans-serif-condensed,sans-serif;margin:18px 0 8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
 .swatches button{min-height:64px;border-radius:12px;border:2px solid var(--line);padding:0;display:grid;place-items:end center;font:600 13px/1 Barlow,sans-serif;padding-bottom:6px;color:var(--c-ink)}
@@ -382,33 +387,14 @@ body.sheet{overflow:hidden}
   </div>
   <div class="row"><button type="button" id="shClose" class="grow">Sluiten</button></div>
 </div>
-<div id="syncSheet" class="sheetbox" hidden role="dialog" aria-modal="true" aria-labelledby="syT">
-  <div class="grab" aria-hidden="true"></div>
-  <h2 id="syT">Ander toestel gelijkzetten</h2>
-  <p class="hint">Zet je codes en uren over naar je andere telefoon of tablet. Er gaat niets via internet: het andere toestel scant een QR-code op dit scherm.</p>
-  <ul class="picks">
-    <li><label><input type="checkbox" id="syC" checked><span><b>Codes</b><small>Projecten en standaardcodes</small></span></label></li>
-    <li><label><input type="checkbox" id="syH" checked><span><b>Uren</b><small>Alle tijden uit Mijn uren</small></span></label></li>
-    <li><label><input type="checkbox" id="syS" checked><span><b>Werktijden, pauzes en kleur</b></span></label></li>
-  </ul>
-  <div class="row"><button type="button" class="pri grow" id="sySend">Versturen: QR-code tonen</button></div>
-  <div class="row"><button type="button" class="grow" id="syRecv">Ontvangen: QR-code scannen</button></div>
-  <p class="hint" id="syNoCam" hidden>Ontvangen kan hier niet, want de camera is niet beschikbaar. Gebruik de app of de webversie in je browser.</p>
-  <p class="hint">Zo gaat het: kies op het ene toestel <b>Versturen</b> en op het andere <b>Ontvangen</b>. Bestaande codes en tijden blijven staan, alleen wat ontbreekt komt erbij. Wil je dat beide toestellen alles hebben? Doe het daarna ook andersom.</p>
-  <div class="row"><button type="button" id="syClose" class="grow">Sluiten</button></div>
-</div>
-<div id="syncRv" class="sheetbox" hidden role="dialog" aria-modal="true" aria-labelledby="syRvT">
-  <div class="grab" aria-hidden="true"></div>
-  <h2 id="syRvT">Ontvangen van het andere toestel</h2>
-  <ul class="sylist" id="syRvList"></ul>
-  <div class="row"><button type="button" class="pri grow" id="syRvGo">Overnemen</button><button type="button" id="syRvNo">Annuleren</button></div>
-</div>
-<div id="qrShow" hidden role="dialog" aria-modal="true" aria-label="QR-code voor het andere toestel">
-  <p><b>Scan dit met het andere toestel</b><br>Daar: menu ☰ → Ander toestel gelijkzetten → Ontvangen</p>
+<div id="qrShow" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <h2 id="qrT">Toestellen gelijkzetten</h2>
+  <p id="qrRes" hidden></p>
+  <p id="qrHelp">Open dit scherm op allebei. Tik op één toestel op <b>Scannen</b> en richt de camera op de code van het andere.</p>
   <canvas id="qrCv" aria-hidden="true"></canvas>
   <p id="qrPart"></p>
-  <p style="font-size:14px;color:#555">Zet dit scherm fel en houd het andere toestel er rustig voor, op zo'n 20 tot 30 cm.</p>
-  <button type="button" id="qrDone">Klaar</button>
+  <div class="qrbtns"><button type="button" class="pri" id="qrScan">Scannen</button><button type="button" id="qrDone">Sluiten</button></div>
+  <p id="qrNoCam" class="small" hidden>Scannen kan hier niet. Scan met de app of de webversie op je andere toestel.</p>
 </div>
 <div id="recvSheet" class="sheetbox" hidden role="dialog" aria-modal="true" aria-labelledby="rvT">
   <div class="grab" aria-hidden="true"></div>
@@ -850,7 +836,7 @@ async function scanLoop(){
 }
 function stopStream(){if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
 function closeScanner(){scanOn=false;stopStream();$('scanVid').srcObject=null;$('scan').hidden=true}
-$('scanClose').addEventListener('click',closeScanner);
+$('scanClose').addEventListener('click',()=>{const q=scanMode==='qr';closeScanner();if(q)openSync()});
 $('scanRetry').addEventListener('click',()=>{stopStream();scanOn=false;openScanner(scanMode)});
 $('scanTorch').addEventListener('click',async()=>{
   try{const t=scanStream&&scanStream.getVideoTracks()[0];if(!t)return;torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});$('scanTorch').textContent=torchOn?'Lamp uit':'Lamp aan'}catch(e){$('scanTorch').hidden=true}
@@ -1060,7 +1046,7 @@ $('importBtn').addEventListener('click',()=>{
 });
 
 
-const APP_VERSION=36,IN_APP=!!window.SC_LOADER||location.protocol==='file:';
+const APP_VERSION=37,IN_APP=!!window.SC_LOADER||location.protocol==='file:';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 const DEFAULT_UPD='https://raw.githubusercontent.com/Limboflap/scancodes/main/';
 const updUrl=()=>{const v=lsGet('sc-update-url');return (v===null?DEFAULT_UPD:v).trim()};
@@ -1482,31 +1468,34 @@ function syncPayload(o){
   if(o.s){p.b=getBrk();p.w=getWrk();p.t=getTheme()}
   return JSON.stringify(p);
 }
-let qrFrames=[],qrIdx=0,qrTimer=null,wakeL=null;
-async function startQrShow(){
-  const o={c:$('syC').checked,h:$('syH').checked,s:$('syS').checked};
-  if(!o.c&&!o.h&&!o.s){toast('Kies minstens één onderdeel');return}
-  let u=new TextEncoder().encode(syncPayload(o)),flag='0';
+let qrFrames=[],qrIdx=0,qrTimer=null,wakeL=null,syncUndo=null;
+async function openSync(res){
+  let u=new TextEncoder().encode(syncPayload({c:true,h:true,s:true})),flag='0';
   try{const z=await zipBytes(u,true);if(z&&z.length<u.length){u=z;flag='1'}}catch(e){}
   const CH=160,n=Math.max(1,Math.ceil(u.length/CH));
   if(n>600){toast('Te veel gegevens om over te zetten');return}
   const id=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('');
   const h2=x=>x.toString(36).toUpperCase().padStart(2,'0');
   qrFrames=[];for(let i=0;i<n;i++)qrFrames.push(QR.encode('SCQ'+flag+id+h2(i)+h2(n)+b45e(u.subarray(i*CH,(i+1)*CH)),'M',4));
-  closeSheet('syncSheet');$('qrShow').hidden=false;qrIdx=0;drawQr();
+  $('qrRes').hidden=!res;
+  if(res){$('qrRes').innerHTML='';const t=document.createElement('span');t.textContent=res+' ';$('qrRes').appendChild(t);if(syncUndo){const b=document.createElement('button');b.type='button';b.textContent='Ongedaan maken';b.addEventListener('click',undoSync);$('qrRes').appendChild(b)}}
+  $('qrHelp').innerHTML=res?'Laat nu het andere toestel deze code scannen, dan hebben ze allebei alles.':'Open dit scherm op allebei. Tik op één toestel op <b>Scannen</b> en richt de camera op de code van het andere.';
+  const cam=camOK();$('qrScan').hidden=!cam;$('qrNoCam').hidden=cam;
+  $('qrShow').hidden=false;qrIdx=0;drawQr();
   clearInterval(qrTimer);if(n>1)qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%qrFrames.length;drawQr()},650);
-  try{if(navigator.wakeLock)wakeL=await navigator.wakeLock.request('screen')}catch(e){}
+  try{if(navigator.wakeLock&&!wakeL)wakeL=await navigator.wakeLock.request('screen')}catch(e){}
 }
 function drawQr(){
-  const q=qrFrames[qrIdx];if(!q)return;const cv=$('qrCv'),n=q.size+8;
-  const avail=Math.min(window.innerWidth-24,window.innerHeight*0.62,900),px=Math.max(2,Math.floor(avail*(window.devicePixelRatio||1)/n));
-  cv.width=cv.height=n*px;cv.style.width=cv.style.height=Math.round(n*px/(window.devicePixelRatio||1))+'px';
+  const q=qrFrames[qrIdx];if(!q)return;const cv=$('qrCv'),n=q.size+8,dpr=window.devicePixelRatio||1;
+  const avail=Math.min(window.innerWidth-24,window.innerHeight*0.55,900),px=Math.max(2,Math.floor(avail*dpr/n));
+  cv.width=cv.height=n*px;cv.style.width=cv.style.height=Math.round(n*px/dpr)+'px';
   const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';
   for(let r=0;r<q.size;r++)for(let c=0;c<q.size;c++)if(q.mod[r*q.size+c])g.fillRect((c+4)*px,(r+4)*px,px,px);
   $('qrPart').textContent=qrFrames.length>1?'Deel '+(qrIdx+1)+' van '+qrFrames.length+' (wisselt vanzelf)':'';
 }
 function stopQrShow(){clearInterval(qrTimer);qrTimer=null;qrFrames=[];$('qrShow').hidden=true;try{wakeL&&wakeL.release()}catch(e){}wakeL=null}
-$('qrDone').addEventListener('click',stopQrShow);
+$('qrDone').addEventListener('click',()=>{syncUndo=null;stopQrShow()});
+$('qrScan').addEventListener('click',()=>{stopQrShow();qrRx=null;openScanner('qr')});
 window.addEventListener('resize',()=>{if(!$('qrShow').hidden)drawQr()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qrShow').hidden)stopQrShow()});
 // ontvangen
@@ -1537,14 +1526,13 @@ async function qrLoop(){
     else if(!hinted&&Date.now()-t0>8000){hinted=true;$('scanMsg').textContent='Houd de QR-code helemaal in beeld en niet te dichtbij'}
   }
 }
-let syncIn=null;
 async function qrFinish(rx){
-  let u;const tot=rx.parts.reduce((s,p)=>s+p.length,0);if(tot>400000){toast('Ontvangen gegevens zijn te groot');return}
+  let u;const tot=rx.parts.reduce((s,p)=>s+p.length,0);if(tot>400000){toast('Ontvangen gegevens zijn te groot');openSync();return}
   u=new Uint8Array(tot);let o=0;for(const p of rx.parts){u.set(p,o);o+=p.length}
-  try{if(rx.z){u=await zipBytes(u,false);if(!u)throw new Error('geen uitpakker')}}catch(e){toast('Uitpakken lukt niet op dit toestel. Werk je browser of Android System WebView bij.');return}
+  try{if(rx.z){u=await zipBytes(u,false);if(!u)throw new Error('geen uitpakker')}}catch(e){toast('Uitpakken lukt niet op dit toestel. Werk je browser of Android System WebView bij.');openSync();return}
   let p;try{p=JSON.parse(new TextDecoder().decode(u))}catch(e){p=null}
-  if(!p||p.k!=='sc-sync'||p.v!==1){toast('Deze QR-code is niet goed gelezen. Probeer het opnieuw.');return}
-  syncIn=syncPlan(p);showSyncRv();
+  if(!p||p.k!=='sc-sync'||p.v!==1){toast('De code is niet goed gelezen. Probeer het opnieuw.');openSync();return}
+  openSync(applySync(syncPlan(p)));
 }
 const keyOf=(code,sym)=>sym+'|'+code;
 function syncPlan(p){
@@ -1570,34 +1558,32 @@ function syncPlan(p){
     if(s.b||s.w||s.t)plan.set=s}
   return plan;
 }
-function showSyncRv(){
-  const p=syncIn,li=[];
-  if(p.nc)li.push('<li><b>Codes</b><small>'+(p.codes.length?p.codes.length+' nieuw':'geen nieuwe')+(p.upd.length?', '+p.upd.length+' met een andere naam of groep (die van het andere toestel wordt overgenomen)':'')+'</small></li>');
-  if(p.nh)li.push('<li><b>Uren</b><small>'+(p.ses.length?p.ses.length+' nieuwe tijden':'geen nieuwe tijden')+(p.fin.length?', '+p.fin.length+' afgerond':'')+(p.skip?', '+p.skip+' overgeslagen omdat ze overlappen met tijden die hier al staan':'')+'</small></li>');
-  if(p.set)li.push('<li><b>Werktijden, pauzes en kleur</b><small>worden gelijk aan het andere toestel</small></li>');
-  if(!li.length)li.push('<li><small>Er stond niets in om over te nemen.</small></li>');
-  $('syRvList').innerHTML=li.join('');
-  $('syRvGo').disabled=!(p.codes.length||p.upd.length||p.ses.length||p.fin.length||p.set);
-  openSheet('syncRv');
-}
-$('syRvGo').addEventListener('click',()=>{
-  const p=syncIn;if(!p)return;syncIn=null;
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const SYNC_KEYS=[KEY,'sc-hours','sc-breaks','sc-work','sc-theme'];
+function applySync(p){
+  const snap={};for(const k of SYNC_KEYS)snap[k]=lsGet(k);
   let n=0;for(const x of p.codes){if(items.some(y=>keyOf(y.code,y.sym)===keyOf(x.code,x.sym)))continue;x.id='q'+Date.now().toString(36)+(n++)+Math.random().toString(36).slice(2,6);x.used=0;x.n=0;x.pin=x.group==='Standaard';items.push(x)}
   for(const [id,x] of p.upd){const y=items.find(i=>i.id===id);if(y){y.name=x.name;y.group=x.group;y.arch=x.arch;if(y.group==='Standaard')y.pin=true}}
   if(p.codes.length||p.upd.length)save();
   if(p.ses.length||p.fin.length){const a=loadH();for(const [s,e] of p.fin){const y=a.find(z=>z.s===s);if(y&&y.e===null&&e>y.s)y.e=e}a.push(...p.ses);saveH(a)}
-  if(p.set){if(p.set.b)lsSet('sc-breaks',JSON.stringify(p.set.b));if(p.set.w)lsSet('sc-work',JSON.stringify(p.set.w));if(p.set.t){lsSet('sc-theme',JSON.stringify(p.set.t));applyTheme(p.set.t)}}
-  closeSheet('syncRv');render();clockRender();toast('Overgenomen van het andere toestel');
-});
-$('syRvNo').addEventListener('click',()=>{syncIn=null;closeSheet('syncRv')});
-function openSync(){
-  $('syRecv').disabled=!camOK();$('syNoCam').hidden=camOK();
-  openSheet('syncSheet');
+  let setCh=false;
+  if(p.set){const put=(k,v)=>{const j=JSON.stringify(v);if(lsGet(k)!==j){lsSet(k,j);setCh=true}};if(p.set.b)put('sc-breaks',p.set.b);if(p.set.w)put('sc-work',p.set.w);if(p.set.t){put('sc-theme',p.set.t);applyTheme(p.set.t)}}
+  render();clockRender();
+  const parts=[];
+  if(p.codes.length)parts.push(p.codes.length+(p.codes.length===1?' code':' codes'));
+  if(p.upd.length)parts.push(p.upd.length+(p.upd.length===1?' naam':' namen')+' bijgewerkt');
+  if(p.ses.length+p.fin.length)parts.push((p.ses.length+p.fin.length)+(p.ses.length+p.fin.length===1?' tijd':' tijden'));
+  if(setCh)parts.push('de instellingen');
+  if(!parts.length){syncUndo=null;return '✓ Alles stond er al op.'}
+  syncUndo=snap;
+  return '✓ Overgenomen: '+parts.join(', ').replace(/, ([^,]*)$/,' en $1')+'.';
 }
-$('sySend').addEventListener('click',startQrShow);
-$('syRecv').addEventListener('click',()=>{closeSheet('syncSheet');qrRx=null;openScanner('qr')});
-$('syClose').addEventListener('click',()=>closeSheet('syncSheet'));
-$('sheetBg').addEventListener('click',()=>{['syncSheet','syncRv'].forEach(id=>{if(!$(id).hidden)closeSheet(id)})});
+function undoSync(){
+  const s=syncUndo;if(!s)return;syncUndo=null;
+  for(const k of SYNC_KEYS){if(s[k]===null)lsDel(k);else lsSet(k,s[k])}
+  items=load();applyTheme(getTheme());render();clockRender();stopQrShow();toast('Ongedaan gemaakt');
+}
+
 
 clockRender();
 const TERMS_V='2';

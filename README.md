@@ -20,8 +20,8 @@ Tik bovenin op **Start** als je begint en op **Einde** als je stopt (ook voor ee
 Net als op de werkbon kies je eerst het **project** en daarna de **activiteit** (Werkplaats, Montage, Transport of Overwerk). De app onthoudt het laatst gekozen project; kies je tijdens het werken een andere activiteit of een ander project, dan vraagt de app of je wilt wisselen.
 Vaste pauzes (standaard 09:00–09:15 en 12:30–13:00) worden automatisch afgetrokken en alles vóór 07:45 en na 16:30 telt als overuren; beide pas je aan via ☰ → Werktijden, pauzes en kleur. Dit is je eigen geheugensteun, geen officiële registratie. De tijden staan alleen op je telefoon.
 
-## Ander toestel gelijkzetten
-Heb je Scancodes op je telefoon én je tablet? Kies op het ene toestel ☰ → **Ander toestel gelijkzetten** → **Versturen** en op het andere → **Ontvangen**. Het tweede toestel scant de QR-code(s) van het scherm en neemt codes, uren, werktijden, pauzes en kleur over. Er gaat niets via internet. Bestaande codes en tijden blijven staan; doe het daarna andersom als beide toestellen alles moeten hebben.
+## Toestellen gelijkzetten
+Heb je Scancodes op je telefoon én je tablet? Open op allebei ☰ → **Ander toestel gelijkzetten**. Tik op één toestel op **Scannen** en richt de camera op de QR-code van het andere. Codes, uren, werktijden, pauzes en kleur worden meteen overgenomen (ongedaan maken kan). Laat daarna het andere toestel de code terug scannen, dan hebben ze allebei alles. Er gaat niets via internet.
 
 ## Codes delen met een collega
 Tik op **Delen**, vink de codes aan en stuur het bericht via WhatsApp of kopieer het.
